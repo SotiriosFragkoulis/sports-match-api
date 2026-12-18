@@ -1,3 +1,17 @@
 spring:
   application:
     name: sports-match-api
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/sportsmatch}
+    username: ${DB_USERNAME:sportsmatch}
+    password: ${DB_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration

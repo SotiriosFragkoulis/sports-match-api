@@ -78,7 +78,7 @@ class PersistenceMappingTests {
                 .isEqualByComparingTo("1.5000");
 
         assertThat(matchOddsRepository
-                .findAllByMatch_Id(match.getId()))
+                .findAllByMatch_IdOrderByIdAsc(match.getId()))
                 .extracting(MatchOdds::getId)
                 .containsExactly(odds.getId());
     }

@@ -9,7 +9,7 @@ import java.util.Optional;
 public interface MatchOddsRepository
         extends JpaRepository<MatchOdds, Long> {
 
-    List<MatchOdds> findAllByMatch_Id(Long matchId);
+    List<MatchOdds> findAllByMatch_IdOrderByIdAsc(Long matchId);
 
     Optional<MatchOdds> findByIdAndMatch_Id(
             Long id, Long matchId);

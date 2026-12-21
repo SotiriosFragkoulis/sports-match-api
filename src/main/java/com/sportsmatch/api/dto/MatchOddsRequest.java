@@ -10,13 +10,21 @@ import java.math.BigDecimal;
 
 public record MatchOddsRequest(
 
-        @NotBlank
-        @Size(max = 50)
+        @NotBlank(message = "Specifier is required")
+        @Size(max = 50, message = "Specifier must not exceed 50 characters")
         String specifier,
 
-        @NotNull
-        @DecimalMin(value = "1", inclusive = false)
-        @Digits(integer = 8, fraction = 4)
+        @NotNull(message = "Odd is required")
+        @DecimalMin(
+                value = "1",
+                inclusive = false,
+                message = "Odd must be greater than 1"
+        )
+        @Digits(
+                integer = 8,
+                fraction = 4,
+                message = "Odd must have at most 8 integer digits and 4 decimal places"
+        )
         BigDecimal odd
 
 ) {

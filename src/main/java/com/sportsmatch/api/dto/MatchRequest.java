@@ -11,27 +11,27 @@ import java.time.LocalTime;
 
 public record MatchRequest(
 
-        @NotBlank
-        @Size(max = 255)
+        @NotBlank(message = "Description is required")
+        @Size(max = 255, message = "Description must not exceed 255 characters")
         String description,
 
-        @NotNull
+        @NotNull(message = "Match date is required")
         LocalDate matchDate,
 
-        @NotNull
+        @NotNull(message = "Match time is required")
         LocalTime matchTime,
 
-        @NotBlank
-        @Size(max = 100)
+        @NotBlank(message = "Team A is required")
+        @Size(max = 100, message = "Team A must not exceed 100 characters")
         String teamA,
 
-        @NotBlank
-        @Size(max = 100)
+        @NotBlank(message = "Team B is required")
+        @Size(max = 100, message = "Team B must not exceed 100 characters")
         String teamB,
 
-        @NotNull
-        @Min(1)
-        @Max(2)
+        @NotNull(message = "Sport is required")
+        @Min(value = 1, message = "Sport must be 1 (Football) or 2 (Basketball)")
+        @Max(value = 2, message = "Sport must be 1 (Football) or 2 (Basketball)")
         Integer sport
 
 ) {

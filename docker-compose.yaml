@@ -4,7 +4,7 @@ services:
     environment:
       POSTGRES_DB: sportsmatch
       POSTGRES_USER: sportsmatch
-      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+      POSTGRES_PASSWORD: "${DB_PASSWORD:?Set DB_PASSWORD}"
     ports:
       - "127.0.0.1:5432:5432"
     volumes:
@@ -14,6 +14,20 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/sportsmatch
+      DB_USERNAME: sportsmatch
+      DB_PASSWORD: "${DB_PASSWORD:?Set DB_PASSWORD}"
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
 
 volumes:
   postgres_data:

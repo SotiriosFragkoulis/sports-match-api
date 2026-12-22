@@ -124,6 +124,29 @@ class ControllerTests {
         verifyNoInteractions(matchOddsService);
     }
 
+    @ParameterizedTest
+    @ValueSource(strings = {
+            "0.99",
+            "1.00001",
+            "100000000",
+            "null"
+    })
+    void shouldRejectInvalidOddsValue(String odd) throws Exception {
+        mockMvc.perform(post("/api/matches/10/odds")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                            {
+                                "specifier": "X",
+                                "odd": %s
+                            }
+                            """.formatted(odd)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors[*].field",
+                        hasItems("odd")));
+
+        verifyNoInteractions(matchOddsService);
+    }
+
     @Test
     void shouldRejectInvalidPathVariable() throws Exception {
         mockMvc.perform(get("/api/matches/abc"))

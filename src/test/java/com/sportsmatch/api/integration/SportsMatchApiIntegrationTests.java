@@ -283,6 +283,20 @@ class SportsMatchApiIntegrationTests {
         assertThat(oddsCount).isZero();
     }
 
+    @Test
+    void shouldExposeOpenApiDocumentation() throws Exception {
+        mockMvc.perform(get("/v3/api-docs"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.info.title")
+                        .value("Sports Match API"))
+                .andExpect(jsonPath("$.paths['/api/matches'].get")
+                        .exists())
+                .andExpect(jsonPath("$.paths['/api/matches'].post.responses['201']")
+                        .exists())
+                .andExpect(jsonPath("$.paths['/api/matches/{matchId}/odds'].post.responses['201']")
+                        .exists());
+    }
+
     private long createMatch() throws Exception {
         MvcResult result = mockMvc.perform(post("/api/matches")
                         .contentType(MediaType.APPLICATION_JSON)

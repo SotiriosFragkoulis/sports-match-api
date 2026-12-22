@@ -13,12 +13,22 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.headers.Header;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 
 import java.net.URI;
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/matches")
+@Tag(
+        name = "Matches",
+        description = "Operations for managing sports matches"
+)
 public class MatchController {
 
     private final MatchService matchService;
@@ -28,6 +38,17 @@ public class MatchController {
     }
 
     @PostMapping
+    @Operation(summary = "Create a match")
+    @ApiResponse(
+            responseCode = "201",
+            description = "Match created successfully",
+            useReturnTypeSchema = true,
+            headers = @Header(
+                    name = "Location",
+                    description = "URI of the created match",
+                    schema = @Schema(type = "string")
+            )
+    )
     public ResponseEntity<MatchResponse> createMatch(
             @Valid @RequestBody MatchRequest request) {
 
@@ -40,11 +61,13 @@ public class MatchController {
     }
 
     @GetMapping
+    @Operation(summary = "Get all matches")
     public ResponseEntity<List<MatchResponse>> getAllMatches() {
         return ResponseEntity.ok(matchService.getAllMatches());
     }
 
     @GetMapping("/{id}")
+    @Operation(summary = "Get a match by ID")
     public ResponseEntity<MatchResponse> getMatchById(
             @PathVariable Long id) {
 
@@ -54,6 +77,7 @@ public class MatchController {
     }
 
     @PutMapping("/{id}")
+    @Operation(summary = "Update a match")
     public ResponseEntity<MatchResponse> updateMatch(
             @PathVariable Long id,
             @Valid @RequestBody MatchRequest request) {
@@ -64,6 +88,12 @@ public class MatchController {
     }
 
     @DeleteMapping("/{id}")
+    @Operation(summary = "Delete a match")
+    @ApiResponse(
+            responseCode = "204",
+            description = "Match and its associated odds deleted successfully",
+            content = @Content
+    )
     public ResponseEntity<Void> deleteMatch(
             @PathVariable Long id) {
 
